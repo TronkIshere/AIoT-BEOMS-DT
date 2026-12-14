@@ -16,11 +16,21 @@ Bản công khai chạy engine Python trong trình duyệt qua WebAssembly. Ngư
 
 ## Thử bản mô phỏng
 
-Kéo để xoay, cuộn để phóng to và kéo chuột phải để dịch chuyển. Dùng **Camera view** để đổi góc nhìn và **Reset camera** để về góc mặc định. Các ảnh dưới đây được chụp từ bản web chạy qua Docker Compose.
+### Dashboard năng lượng — Từ tòa nhà đến từng tầng
+
+Mở [Overview](https://tronkishere.github.io/AIoT-BEOMS-DT/#overview) để xem công suất hiện tại, điện năng trong ngày, đỉnh phụ tải và số cảnh báo. Chọn tầng trong **Demand by floor** để đổi phạm vi biểu đồ. Cuộn xuống để xem điện năng theo khoảng 5 phút, cơ cấu phụ tải, các phòng tiêu thụ nhiều và đường dự báo.
+
+[![Ảnh toàn trang dashboard HEC, từ bốn chỉ số chính đến biểu đồ theo tầng, phụ tải theo nhóm và dự báo.](docs/screenshots/hec-dashboard-full.png)](docs/screenshots/hec-dashboard-full.png)
+
+### Dự báo — Công suất trong giờ tiếp theo
+
+Mở [Forecasting](https://tronkishere.github.io/AIoT-BEOMS-DT/#forecast) để so sánh công suất đã mô phỏng với dự báo 12 khoảng 5 phút. Đường chấm biểu thị khoảng dự báo, còn bảng dưới biểu đồ cho biết công suất dự báo theo từng mốc.
+
+![Dự báo phụ tải trong giờ tiếp theo với công suất thực tế mô phỏng, đường dự báo và khoảng dự báo.](docs/screenshots/hec-forecast.png)
 
 ### Toàn cảnh tòa HEC
 
-Mở **Digital Twin** và chọn **Architecture**. Chọn **Front** để xem nhịp lam và cổng chính. Chuyển sang **Exploded** hoặc **X-Ray** để thấy các tầng, tầng hầm và bố trí phòng minh họa.
+Mở **Digital Twin** và chọn **Architecture**. Kéo để xoay, cuộn để thu phóng và kéo chuột phải để dịch chuyển. Chọn **Front** để xem nhịp lam và cổng chính, hoặc **Exploded** và **X-Ray** để xem các tầng, tầng hầm và bố trí phòng minh họa. Ba ảnh 3D bên dưới được chụp từ bản Docker Compose.
 
 ![Mô hình 3D tòa HEC với mặt đứng hai lớp, lam đứng và cổng chính.](docs/screenshots/hec-architecture.png)
 
