@@ -10,7 +10,7 @@ test('energy dashboard opens directly and filters readings by location and range
   await page.getByRole('combobox', { name: 'Range', exact: true }).selectOption('24')
   await expect(page.getByText('24 recorded samples', { exact: true })).toBeVisible()
   await page.setViewportSize({ width: 390, height: 844 })
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   await page.getByRole('button', { name: 'Locate in Digital Twin' }).click()
   await expect(page.getByTestId('twin-viewport')).toHaveAttribute('data-selection', 'f2-class-a')
 })
