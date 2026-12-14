@@ -29,7 +29,7 @@ test('public demo rotates in WebGL and runs the simulator in the browser', async
   await expect(page.getByRole('complementary', { name: 'Selected object details' })
     .getByRole('heading', { name: 'Classroom 2A' })).toBeVisible()
   await page.getByRole('button', { name: 'Step', exact: true }).click()
-  await expect(page.getByText(/08:05 ICT/)).toBeVisible()
+  await expect(page.getByText(/08:05 ICT/).first()).toBeVisible()
 
   await page.getByRole('link', { name: 'Scenarios', exact: true }).click()
   await page.getByRole('combobox', { name: 'Scenario', exact: true }).selectOption('voltage-deviation')
