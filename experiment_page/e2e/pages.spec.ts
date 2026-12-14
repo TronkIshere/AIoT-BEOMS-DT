@@ -1,5 +1,20 @@
 import { expect, test } from '@playwright/test'
 
+test('energy dashboard opens directly and filters readings by location and range', async ({ page }) => {
+  await page.goto('./#dashboard')
+  await expect(page.getByRole('heading', { name: 'Energy dashboard', exact: true })).toBeVisible()
+  const location = page.getByRole('combobox', { name: 'Location', exact: true })
+  await location.selectOption('f2-class-a', { timeout: 45_000 })
+  await expect(page.getByRole('heading', { name: 'Classroom 2A', exact: true })).toBeVisible()
+  await expect(page.getByText('Classroom 2A branch meter', { exact: true })).toBeVisible()
+  await page.getByRole('combobox', { name: 'Range', exact: true }).selectOption('24')
+  await expect(page.getByText('24 recorded samples', { exact: true })).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await page.getByRole('button', { name: 'Locate in Digital Twin' }).click()
+  await expect(page.getByTestId('twin-viewport')).toHaveAttribute('data-selection', 'f2-class-a')
+})
+
 test('public demo rotates in WebGL and runs the simulator in the browser', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))

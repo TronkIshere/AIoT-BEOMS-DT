@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { type Alert, type Catalog, type Forecast, type Point, type Snapshot, api, localDate, localTime, post, publicDemo, useRemote, watchSimulation, wireId } from './api'
 import { DataMate, ForecastView, MonitoringView, OptimizationView, Reports } from './Analysis'
 import { Message, Panel } from './Charts'
-import { Devices, Energy, Environment, Overview, ScopePicker } from './Dashboard'
+import { Devices, Energy, EnergyDashboard, Environment, Overview, ScopePicker } from './Dashboard'
 import { TwinInspector } from './TwinInspector'
 
 const Twin = lazy(() => import('../digital-twin/Twin').then(module => ({ default: module.Twin })))
@@ -11,6 +11,7 @@ const Twin = lazy(() => import('../digital-twin/Twin').then(module => ({ default
 const sections = [
   { name: 'Workspace', links: [
     { id: 'overview', name: 'Overview', heading: 'Energy overview', icon: LayoutDashboard },
+    { id: 'dashboard', name: 'Energy Dashboard', heading: 'Energy dashboard', icon: BarChart3 },
     { id: 'twin', name: 'Digital Twin', heading: 'HEC Digital Twin', icon: Blocks },
     { id: 'energy', name: 'Energy Monitoring', heading: 'Energy monitoring', icon: Zap },
     { id: 'environment', name: 'Environment', heading: 'Environmental monitoring', icon: Thermometer },
@@ -75,13 +76,13 @@ export function App() {
   const catalogue = useRemote<Catalog>('catalog', reconnect)
   const catalog = catalogue.data
   const revision = snapshot?.revision ?? 0
-  const isScopeView = ['overview', 'energy', 'environment', 'forecast', 'datamate', 'reports'].includes(view)
+  const isScopeView = ['overview', 'dashboard', 'energy', 'environment', 'forecast', 'datamate', 'reports'].includes(view)
   const edge = view === 'twin' ? catalog?.topology.find(item => wireId(item) === selection) : undefined
   const twinScope = edge?.domain === 'DC' ? edge.from : edge?.to ?? selection
   const activeScope = view === 'twin' ? snapshot?.readings.find(row => row.id === twinScope)?.id ?? 'hec' : scope
   const history = useRemote<Point[]>(snapshot && (isScopeView || view === 'twin') ? `energy/history?scope=${activeScope}&limit=${limit}` : null, revision)
   const forecast = useRemote<Forecast>(snapshot && ['overview', 'forecast', 'twin'].includes(view) ? `forecast?scope=${activeScope}` : null, revision)
-  const daily = useRemote<Record<string, number>>(snapshot && ['overview', 'twin'].includes(view) ? 'energy/daily' : null, revision)
+  const daily = useRemote<Record<string, number>>(snapshot && ['overview', 'dashboard', 'twin'].includes(view) ? 'energy/daily' : null, revision)
   const alerts = useRemote<Alert[]>(snapshot && ['overview', 'twin', 'anomalies'].includes(view) ? 'anomalies' : null, revision)
 
   useEffect(() => {
@@ -173,6 +174,7 @@ export function App() {
             {view !== 'datamate' && <label className="flex items-center gap-2 text-xs font-semibold text-muted">Range<select className="field py-1.5" value={limit} onChange={event => setLimit(Number(event.target.value))}><option value="24">Last 2 hours</option><option value="72">Last 6 hours</option><option value="144">Last 12 hours</option><option value="288">Last 24 hours</option></select></label>}
           </div>}
           {view === 'overview' && <Overview snapshot={snapshot} catalog={catalog} scope={scope} points={history.data} alerts={alerts.data} forecast={forecast.data} today={daily.data?.hec} openTwin={() => focus('hec')} onScope={setScope} />}
+          {view === 'dashboard' && <EnergyDashboard row={selected} snapshot={snapshot} catalog={catalog} points={history.data} today={daily.data?.[scope]} openTwin={() => focus(scope)} />}
           {view === 'twin' && <div className={'grid min-w-0 gap-4 ' + (selection === 'hec' ? '' : 'xl:grid-cols-[minmax(0,1fr)_272px]')}>
             <Suspense fallback={<Message>Preparing the interactive scene…</Message>}><Twin floors={catalog.floors} readings={snapshot.readings} selection={selection} onSelect={setSelection} alerts={alerts.data} history={frameHistory} timestamp={snapshot.timestamp} topology={catalog.topology} devices={catalog.devices} focusRevision={focusRevision} dailyEnergy={daily.data} forecast={forecast.data ? { ...forecast.data, scope_id: activeScope } : undefined} /></Suspense>
             <TwinInspector catalog={catalog} snapshot={snapshot} selection={selection} points={history.data} today={daily.data?.[selection]} forecast={forecast.data} alerts={alerts.data} onSelect={focus} />

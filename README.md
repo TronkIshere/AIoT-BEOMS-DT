@@ -1,6 +1,6 @@
 # AIoT-BEOMS-DT
 
-**[Mở bản mô phỏng HEC 3D trên GitHub Pages](https://tronkishere.github.io/AIoT-BEOMS-DT/#twin)** · [Dashboard năng lượng](https://tronkishere.github.io/AIoT-BEOMS-DT/)
+**[Mở bản mô phỏng HEC 3D trên GitHub Pages](https://tronkishere.github.io/AIoT-BEOMS-DT/#twin)** · [Dashboard năng lượng](https://tronkishere.github.io/AIoT-BEOMS-DT/#dashboard)
 
 **AIoT-based Building Energy Optimization and Management System with Digital Twin**
 
@@ -15,6 +15,8 @@ Bản công khai chạy engine Python trong trình duyệt qua WebAssembly. Ngư
 - Có 25 kịch bản, gồm ngày học, ngoài giờ, quá ngưỡng nhu cầu, lệch điện áp và gián đoạn truyền dữ liệu. Có thể chạy theo seed, tiến từng bước và phát lại lịch sử.
 
 ## Thử bản mô phỏng
+
+Trong [Energy Dashboard](https://tronkishere.github.io/AIoT-BEOMS-DT/#dashboard), chọn phòng hoặc tầng và một khoảng thời gian để xem công suất, điện năng và phụ tải của khu vực. Trang cũng cho thấy nhu cầu toàn tòa so với ngưỡng mô phỏng và trạng thái công tơ trong phạm vi đang xem.
 
 ### Dashboard năng lượng — Từ tòa nhà đến từng tầng
 

@@ -91,6 +91,48 @@ export function Overview({ snapshot, catalog, scope, points, alerts, forecast, t
   </div>
 }
 
+export function EnergyDashboard({ row, snapshot, catalog, points, today, openTwin }: {
+  row: Reading; snapshot: Snapshot; catalog: Catalog; points?: Point[]; today?: number; openTwin: () => void
+}) {
+  const peak = points?.length ? Math.max(...points.map(point => point.reading.active_power_w)) : undefined
+  const total = points?.reduce((sum, point) => sum + point.reading.interval_energy_kwh, 0)
+  const loads = loadBreakdown(snapshot, row.id)
+  const meters = catalog.devices.filter(device => device.unit && (row.id === 'hec' ||
+    device.location_id === row.id || row.kind === 'floor' &&
+    catalog.floors.find(floor => floor.id === row.id)?.rooms.some(room => room.id === device.location_id)))
+  const building = snapshot.readings.find(item => item.id === 'hec')!
+  const utilization = building.active_power_w / snapshot.demand_limit_w * 100
+
+  return <div className="space-y-5">
+    <div className="surface flex flex-wrap items-center justify-between gap-3 p-4">
+      <div><h2 className="font-bold">{row.label}</h2><p className="mt-1 text-xs text-muted">{row.domain} · {row.source} · {row.quality}</p></div>
+      <button className="button" onClick={openTwin}>Locate in Digital Twin <ArrowUpRight size={15} /></button>
+    </div>
+    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <Metric label="Current demand" value={number(row.active_power_w / 1000, 2)} unit="kW" detail="Latest sample" icon={<Zap size={17} />} />
+      <Metric label="Energy today" value={number(today, 2)} unit="kWh" detail="Ho Chi Minh City time" icon={<Bolt size={17} />} />
+      <Metric label="Range peak" value={number(peak === undefined ? undefined : peak / 1000, 2)} unit="kW" detail="Selected range" icon={<Gauge size={17} />} />
+      <Metric label="Energy in range" value={number(total, 2)} unit="kWh" detail={points ? points.length + ' recorded samples' : 'Loading history'} icon={<Bolt size={17} />} />
+    </div>
+    <div className="grid gap-5 xl:grid-cols-2">
+      <Panel title="Demand trend" description="Active power · 5-minute intervals">{points ? <TimeChart points={points} /> : <Message>Loading history…</Message>}</Panel>
+      <Panel title="Interval consumption" description="Energy used in each 5-minute interval">{points ? <TimeChart points={points} metric="energy" /> : <Message>Loading history…</Message>}</Panel>
+      <Panel title="Load composition" description="Live power by load category">{loads.length ? <Distribution rows={loads} /> : <Message>No detailed loads are available for this location.</Message>}</Panel>
+      <Panel title="Building demand limit" description="Whole-building AC demand · simulated threshold">
+        <div className="mb-2 flex justify-between gap-3 text-sm"><strong>{number(building.active_power_w / 1000, 2)} kW</strong><span className="text-muted">{number(snapshot.demand_limit_w / 1000, 0)} kW limit</span></div>
+        <progress aria-label="Building demand as a share of the simulated limit" className="h-2 w-full accent-jade" max={100} value={Math.min(utilization, 100)} />
+        <p className={utilization > 100 ? 'text-sm font-bold text-red-700' : 'text-sm text-muted'}>{number(utilization, 0)}% of limit</p>
+        <h3 className="mt-5 mb-2 text-sm font-bold">Virtual meters in scope</h3>
+        {!meters.length && <p className="text-sm text-muted">No dedicated AC meter for this location.</p>}
+        <ul className="divide-y divide-line">{meters.map(device => {
+          const reading = snapshot.readings.find(item => item.id === device.id)
+          return <li key={device.id} className="flex justify-between gap-2 py-2 text-xs"><span>{device.label}</span><span className={reading?.online === false ? 'font-semibold text-red-700' : 'font-semibold text-muted'}>{reading?.online === false ? 'Offline' : reading?.quality ?? 'Unavailable'}</span></li>
+        })}</ul>
+      </Panel>
+    </div>
+  </div>
+}
+
 export function ReadingDetails({ row }: { row: Reading }) {
   const measurements = [
     ['Demand', `${number(row.active_power_w / 1000, 3)} kW`], ['Voltage', `${number(row.voltage_v, 1)} V`],
