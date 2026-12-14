@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, "Segoe UI", sans-serif;
+  --color-ink: #172c2e;
+  --color-muted: #526a6c;
+  --color-canvas: #f2f6f5;
+  --color-naval: #102a2c;
+  --color-line: #dce8e5;
+  --color-jade: #087866;
+  --color-mint: #e2f3eb;
+}
+
+@layer base {
+  body { @apply m-0 min-w-0 bg-canvas font-sans text-ink antialiased; }
+  button:enabled, a[href], select:enabled { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-600; }
+  button, input, select { font: inherit; }
+}
+
+@layer components {
+  .surface { @apply min-w-0 rounded-2xl border border-line bg-white; }
+  .field { @apply max-w-full rounded-lg border border-line bg-white px-3 py-2 text-sm; }
+  .button { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm font-semibold hover:bg-canvas; }
+  .primary-button { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-jade px-3.5 py-2 text-sm font-semibold text-white hover:bg-teal-800; }
+  .table-cell { @apply border-b border-line px-3 py-3 text-left text-sm; }
+}

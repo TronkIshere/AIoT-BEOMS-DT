@@ -1,0 +1,68 @@
+{
+  "schema_version": "energy-ai-v1",
+  "active": "analytics-v1",
+  "entries": [
+    {
+      "id": "analytics-v1",
+      "model_id": null,
+      "base_revision": null,
+      "tokenizer_revision": null,
+      "adapter_id": null,
+      "adapter_checksum": null,
+      "dataset_version": "hec-synthetic-v1",
+      "training_config": null,
+      "evaluation_result": "python -m ai.evaluation",
+      "runtime": {"mode": "analytical", "dependencies": "Python stdlib"},
+      "prompt_version": "energy-v1",
+      "output_schema_version": "energy-ai-v1",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "qwen3-4b-instruct-2507-base",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "license": "Apache-2.0",
+      "chat_template": "pinned native Qwen non-thinking template",
+      "adapter_id": null,
+      "adapter_checksum": null,
+      "dataset_version": "hec-synthetic-v1",
+      "training_config": null,
+      "evaluation_result": null,
+      "runtime": {"mode": "local_slm", "dependencies": "ai/requirements-training.txt", "context_tokens": 2048, "quantization": "candidate NF4"},
+      "prompt_version": "energy-v1",
+      "output_schema_version": "energy-ai-v1",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "energy-monitoring-v1",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "adapter_id": "energy-monitoring-v1",
+      "adapter_checksum": null,
+      "dataset_version": "hec-synthetic-v1",
+      "training_config": "ai/qlora.json",
+      "evaluation_result": null,
+      "runtime": {"mode": "experimental_adapter", "dependencies": "ai/requirements-training.txt", "context_tokens": 2048, "quantization": "NF4"},
+      "prompt_version": "energy-v1",
+      "output_schema_version": "energy-ai-v1",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "energy-datamate-v1",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "adapter_id": "energy-datamate-v1",
+      "adapter_checksum": null,
+      "dataset_version": "hec-synthetic-v1",
+      "training_config": "ai/qlora.json",
+      "evaluation_result": null,
+      "runtime": {"mode": "experimental_adapter", "dependencies": "ai/requirements-training.txt", "context_tokens": 2048, "quantization": "NF4"},
+      "prompt_version": "energy-v1",
+      "output_schema_version": "energy-ai-v1",
+      "status": "CANDIDATE"
+    }
+  ]
+}

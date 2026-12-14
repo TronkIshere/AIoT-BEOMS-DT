@@ -1,0 +1,343 @@
+.hec-twin {
+  --twin-ink: #244049;
+  --twin-muted: #516b74;
+  --twin-active: #17696e;
+  --twin-edge: #d7e4e5;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--twin-edge);
+  border-radius: 12px;
+  background: #fbfdfd;
+  color: var(--twin-ink);
+  line-height: 1.35;
+}
+
+.hec-twin button,
+.hec-twin select,
+.hec-twin input {
+  color: inherit;
+  font: inherit;
+}
+
+.hec-twin button,
+.hec-twin select {
+  cursor: pointer;
+}
+
+.hec-twin button:focus-visible,
+.hec-twin select:focus-visible,
+.hec-twin input:focus-visible {
+  outline: 2px solid var(--twin-active);
+  outline-offset: 2px;
+}
+
+.hec-twin__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--twin-edge);
+}
+
+.hec-twin__modes button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 6px 10px;
+  color: var(--twin-muted);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.hec-twin__modes button:hover,
+.hec-twin__modes button[aria-pressed="true"] {
+  border-color: #d2e5e3;
+  background: #e4f3ef;
+  color: var(--twin-active);
+}
+
+.hec-twin__viewport {
+  position: relative;
+  isolation: isolate;
+  height: clamp(390px, 55vh, 615px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 48% 40%, #f9fdfb 0%, #e3eff0 61%, #ccdfe0 100%);
+}
+
+.hec-twin__viewport canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+.hec-twin__viewport canvas:active {
+  cursor: grabbing;
+}
+
+.hec-twin__view-label,
+.hec-twin__hover {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: min(82%, 315px);
+  padding: 6px 8px;
+  border: 1px solid var(--twin-edge);
+  border-radius: 6px;
+  background: #fcfefeed;
+  color: var(--twin-muted);
+  font-size: 11px;
+  font-weight: 650;
+  pointer-events: none;
+}
+
+.hec-twin .hec-twin__building-alert {
+  position: absolute;
+  top: 48px;
+  left: 12px;
+  z-index: 2;
+  border: 1px solid;
+  border-radius: 5px;
+  padding: 5px 7px;
+  background: #fff8fa;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.hec-twin__forecast {
+  border: 1px solid #e8d3a8;
+  border-radius: 5px;
+  padding: 4px 6px;
+  background: #fff7e8;
+}
+
+.hec-twin__view-label {
+  top: 12px;
+  left: 12px;
+}
+
+.hec-twin__hover {
+  left: 12px;
+  bottom: 13px;
+  color: var(--twin-ink);
+}
+
+.hec-twin__floors {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  gap: 4px;
+  transform: translateY(-50%);
+}
+
+.hec-twin__floors button {
+  min-width: 32px;
+  min-height: 25px;
+  padding: 2px 6px;
+  border: 1px solid #d4e1e1;
+  border-radius: 5px;
+  background: #fcfefef0;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hec-twin__floors button:hover,
+.hec-twin__floors button[aria-pressed="true"] {
+  border-color: #a6d0ca;
+  background: #d5efea;
+  color: #145859;
+}
+
+.hec-twin__orientation {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  color: #49666d;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .045em;
+  pointer-events: none;
+}
+
+.hec-twin__orientation span {
+  margin-right: 4px;
+  color: #1f7778;
+  font-size: 14px;
+}
+
+.hec-twin__tools,
+.hec-twin__tools-group,
+.hec-twin__legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hec-twin__tools {
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-top: 1px solid var(--twin-edge);
+  font-size: 11px;
+}
+
+.hec-twin__tools-group {
+  min-width: 0;
+  gap: 5px;
+}
+
+.hec-twin__tools-group button,
+.hec-twin select {
+  min-height: 29px;
+  border: 1px solid var(--twin-edge);
+  border-radius: 5px;
+  background: #fff;
+}
+
+.hec-twin__tools-group button {
+  display: grid;
+  min-width: 29px;
+  place-items: center;
+  padding: 2px 6px;
+}
+
+.hec-twin select {
+  max-width: 100%;
+  padding: 3px 5px;
+}
+
+.hec-twin__tools-group button:hover,
+.hec-twin__search button:hover {
+  background: #eaf5f4;
+  color: var(--twin-active);
+}
+
+.hec-twin__tools-group--selection > span {
+  max-width: 148px;
+  overflow: hidden;
+  color: var(--twin-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hec-twin__search-button {
+  margin-left: 3px;
+}
+
+.hec-twin__search {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  bottom: 69px;
+  width: min(310px, calc(100% - 16px));
+  max-height: 64%;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid var(--twin-edge);
+  border-radius: 8px;
+  background: #fbfdfd;
+  box-shadow: 0 8px 24px #25444f26;
+  font-size: 12px;
+}
+
+.hec-twin__search input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px;
+  border: 1px solid var(--twin-edge);
+  border-radius: 5px;
+  background: #fff;
+}
+
+.hec-twin__search ul {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hec-twin__search button {
+  width: 100%;
+  padding: 6px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  text-align: left;
+}
+
+.hec-twin__legend {
+  gap: 5px 13px;
+  padding: 8px 11px;
+  border-top: 1px solid var(--twin-edge);
+  color: var(--twin-muted);
+  font-size: 11px;
+}
+
+.hec-twin__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hec-twin__legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #29495228;
+  border-radius: 2px;
+}
+
+.hec-twin__ramp {
+  width: clamp(58px, 18%, 124px);
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #bde3ea, #36a9bd 50%, #e29341);
+}
+
+.hec-twin__note {
+  margin: 0;
+  padding: 0 11px 8px;
+  color: var(--twin-muted);
+  font-size: 10px;
+}
+
+.hec-twin__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hec-twin__unavailable {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(80%, 335px);
+  transform: translate(-50%, -50%);
+  border: 1px solid #cedfdf;
+  border-radius: 8px;
+  background: #fff;
+  padding: 13px;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .hec-twin__viewport { height: clamp(320px, 48vh, 470px); }
+  .hec-twin__modes { padding: 5px; }
+  .hec-twin__modes button { padding: 6px 7px; }
+  .hec-twin__view-label { left: 8px; top: 8px; }
+  .hec-twin__floors { right: 6px; }
+  .hec-twin__floors button { min-width: 28px; min-height: 24px; }
+  .hec-twin__orientation { right: 8px; font-size: 8px; }
+}

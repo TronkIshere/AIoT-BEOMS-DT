@@ -1,0 +1,16 @@
+.git
+.local
+.venv
+.env
+artifacts
+.master-prompt.local.txt
+**/__pycache__
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report
+*.docx
+*.pptx
+mermaid-diagram.png
+docs
+tests
